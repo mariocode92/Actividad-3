@@ -1,90 +1,312 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página de Venta de Cursos Cortos</title>
-    <link rel="stylesheet" href="estilos.css"> <!-- Enlace al archivo CSS para estilo -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Tecnológica Génesis | Cursos de Ingeniería en Bolivia</title>
+
+<style>
+:root{
+    --black:#121212;
+    --dark:#333;
+    --light:#aaa;
+    --white:#fff;
+    --green:#4CAF50;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:var(--black);color:var(--white);padding-top:70px;}
+
+.fade-up{opacity:0;transform:translateY(40px);transition:.8s;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* NAVBAR */
+#navbar{
+    position:fixed;top:0;width:100%;
+    background:var(--black);padding:15px 0;z-index:1000;
+}
+#navbar ul{display:flex;justify-content:center;list-style:none;}
+#navbar li{margin:0 20px;}
+#navbar a{color:var(--white);text-decoration:none;font-weight:bold;}
+#navbar a:hover{color:var(--green);}
+
+/* HERO */
+.hero{background:var(--dark);text-align:center;padding:100px 20px;}
+.hero h2{font-size:2.8rem;margin-bottom:20px;}
+.hero p{color:var(--light);}
+
+/* SECTIONS */
+section{max-width:1100px;margin:auto;padding:80px 20px;}
+h3{text-align:center;font-size:2rem;margin-bottom:50px;}
+
+/* CURSOS */
+.cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+.curso{background:var(--dark);padding:30px;border-radius:12px;}
+.curso ul{margin:10px 0 15px 20px;color:var(--light);}
+.precio{font-size:1.3rem;font-weight:bold;margin:10px 0;}
+.curso button{width:100%;padding:12px;margin-top:10px;cursor:pointer;}
+
+/* TESTIMONIOS */
+#testimonios{background:var(--dark);}
+.testimonios-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+.testimonio{
+    background:var(--black);
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+}
+.testimonio img{
+    width:80px;height:80px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+.testimonio span{color:var(--light);font-size:.9rem;}
+
+/* INSCRIPCIÓN */
+#inscripcion{background:#1a1a1a;border-radius:15px;}
+.formulario{
+    max-width:600px;margin:auto;
+    display:grid;gap:15px;
+}
+.formulario input, .formulario select{
+    padding:12px;border-radius:6px;border:none;
+}
+.formulario button{
+    padding:14px;background:var(--green);
+    border:none;font-weight:bold;cursor:pointer;
+}
+.info-pago{
+    margin-top:30px;
+    background:#111;padding:20px;border-radius:10px;
+    text-align:center;color:var(--light);
+}
+
+/* FOOTER */
+footer{background:#0d0d0d;padding:40px 20px;}
+.footer-content{
+    max-width:1100px;margin:auto;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+.footer-bottom{text-align:center;margin-top:30px;color:#777;font-size:.9rem;}
+
+/* MODAL */
+.modal{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,.8);
+    display:none;align-items:center;justify-content:center;
+    z-index:3000;
+}
+.modal-content{
+    background:#1f1f1f;padding:30px;
+    max-width:500px;border-radius:10px;
+}
+.modal-content ul{margin-left:20px;color:var(--light);}
+.modal-content button{margin-top:20px;padding:10px;width:100%;}
+
+/* CHAT */
+#chat-widget{
+    position:fixed;bottom:25px;right:25px;
+    width:65px;height:65px;
+    background:#e0e0e0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+}
+#chat-widget img{width:32px;}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#cursos">Cursos Disponibles</a></li>
-                <li><a href="#beneficios">Beneficios</a></li>
-                <li><a href="#metodologia">Metodología</a></li>
-                <li><a href="#precios">Precios</a></li>
-                <li><a href="#testimonios">Testimonios</a></li>
-                <li><a href="#inscripcion">Inscripción</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contacto">Contáctanos</a></li>
-            </ul>
-        </nav>
-    </header>
+<nav id="navbar">
+<ul>
+<li><a href="#cursos">Cursos</a></li>
+<li><a href="#testimonios">Testimonios</a></li>
+<li><a href="#inscripcion">Inscripción</a></li>
+</ul>
+</nav>
 
-    <section id="inicio">
-        <h1>Bienvenidos a nuestra Plataforma de Cursos Cortos</h1>
-        <p>Aprende nuevas habilidades en tiempo récord. Explora nuestros cursos y comienza hoy.</p>
-        <button><a href="#cursos">Explorar Cursos</a></button>
-    </section>
+<section class="hero">
+<h2>Cursos Cortos de Ingeniería</h2>
+<p>Capacitación práctica, virtual y certificada.</p>
+</section>
 
-    <section id="cursos">
-        <h2>Cursos Disponibles</h2>
-        <div class="curso">
-            <h3>Curso de Marketing Digital</h3>
-            <p>Duración: 3 horas | Nivel: Principiante</p>
-            <button><a href="#">Ver Detalles</a></button>
-        </div>
-        <!-- Más cursos aquí -->
-    </section>
+<section id="cursos">
+<h3>Cursos Disponibles</h3>
+<div class="cursos">
 
-    <section id="beneficios">
-        <h2>¿Por qué elegir nuestros cursos?</h2>
-        <p>Beneficios: Flexibilidad, aprendizaje práctico, acceso a expertos, etc.</p>
-    </section>
+<div class="curso fade-up">
+<h4>Ingeniería Industrial Básica</h4>
+<p>⏱ 4 semanas · 💻 Virtual · 📜 Certificado</p>
+<p><strong>¿A quién va dirigido?</strong></p>
+<ul>
+<li>Estudiantes de ingeniería</li>
+<li>Profesionales técnicos</li>
+<li>Docentes</li>
+</ul>
+<div class="precio">150 Bs</div>
+<button onclick="abrirModal('industrial')">Más información</button>
+<button onclick="seleccionarCurso('Ingeniería Industrial Básica')">Inscribirme</button>
+</div>
 
-    <section id="metodologia">
-        <h2>Nuestra Metodología</h2>
-        <p>Aprende de forma autónoma, con materiales interactivos y soporte continuo.</p>
-    </section>
+<div class="curso fade-up">
+<h4>Automatización Industrial</h4>
+<p>⏱ 4 semanas · 💻 Virtual · 📜 Certificado</p>
+<p><strong>¿A quién va dirigido?</strong></p>
+<ul>
+<li>Ingenieros</li>
+<li>Técnicos industriales</li>
+<li>Estudiantes avanzados</li>
+</ul>
+<div class="precio">150 Bs</div>
+<button onclick="abrirModal('auto')">Más información</button>
+<button onclick="seleccionarCurso('Automatización Industrial')">Inscribirme</button>
+</div>
 
-    <section id="precios">
-        <h2>Planes y Precios</h2>
-        <p>Suscripción mensual, pago único, etc.</p>
-    </section>
+<div class="curso fade-up">
+<h4>Análisis de Datos</h4>
+<p>⏱ 4 semanas · 💻 Virtual · 📜 Certificado</p>
+<p><strong>¿A quién va dirigido?</strong></p>
+<ul>
+<li>Ingenieros</li>
+<li>Analistas</li>
+<li>Estudiantes universitarios</li>
+</ul>
+<div class="precio">150 Bs</div>
+<button onclick="abrirModal('datos')">Más información</button>
+<button onclick="seleccionarCurso('Análisis de Datos')">Inscribirme</button>
+</div>
 
-    <section id="testimonios">
-        <h2>Testimonios</h2>
-        <p>"Este curso me ayudó a avanzar en mi carrera rápidamente." - Ana García</p>
-    </section>
+</div>
+</section>
 
-    <section id="inscripcion">
-        <h2>Inscripción</h2>
-        <form action="#">
-            <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre">
-            <button type="submit">Inscribirse</button>
-        </form>
-    </section>
+<section id="testimonios">
+<h3>Testimonios</h3>
+<div class="testimonios-container">
 
-    <section id="faq">
-        <h2>Preguntas Frecuentes</h2>
-        <ul>
-            <li>¿Cómo me inscribo?</li>
-            <li>¿Qué métodos de pago aceptan?</li>
-        </ul>
-    </section>
+<div class="testimonio fade-up">
+<img src="https://via.placeholder.com/80">
+<p>"Muy práctico y aplicable."</p>
+<strong>Laura Martínez</strong><br>
+<span>Ing. Industrial – UMSS</span><br>
+<span>Curso: Automatización Industrial</span>
+</div>
 
-    <section id="contacto">
-        <h2>Contáctanos</h2>
-        <p>Envíanos un correo a soporte@ejemplo.com</p>
-    </section>
+<div class="testimonio fade-up">
+<img src="https://via.placeholder.com/80">
+<p>"Excelente metodología."</p>
+<strong>Carlos Fernández</strong><br>
+<span>Est. Ingeniería – UCB</span><br>
+<span>Curso: Análisis de Datos</span>
+</div>
 
-    <footer>
-        <p>&copy; 2025 Nombre de la Empresa</p>
-    </footer>
+<div class="testimonio fade-up">
+<img src="https://via.placeholder.com/80">
+<p>"Aprendí herramientas reales."</p>
+<strong>José Gómez</strong><br>
+<span>Técnico – Empresa Privada</span><br>
+<span>Curso: Ing. Industrial Básica</span>
+</div>
+
+</div>
+</section>
+
+<section id="inscripcion" class="fade-up">
+<h3>Formulario de Inscripción</h3>
+
+<div class="formulario">
+<input id="nombre" placeholder="Nombre completo">
+<input id="correo" placeholder="Correo electrónico">
+<input id="whatsapp" placeholder="WhatsApp">
+<select id="curso">
+<option value="">Seleccione un curso</option>
+<option>Ingeniería Industrial Básica</option>
+<option>Automatización Industrial</option>
+<option>Análisis de Datos</option>
+</select>
+<button onclick="enviarInscripcion()">Enviar inscripción</button>
+</div>
+
+<div class="info-pago">
+<p><strong>💳 Métodos de pago</strong></p>
+<p>Transferencia bancaria / QR</p>
+<p>Acceso habilitado tras confirmar pago</p>
+</div>
+</section>
+
+<footer>
+<div class="footer-content">
+<div>
+<h4>Academia Génesis</h4>
+<p>Formación técnica en ingeniería.</p>
+</div>
+<div>
+<h4>Contacto</h4>
+<p>📧 contacto@academiagenesis.bo</p>
+<p>📱 +591 XXXXXXXX</p>
+</div>
+</div>
+<div class="footer-bottom">
+© 2025 Academia Tecnológica Génesis
+</div>
+</footer>
+
+<div id="chat-widget" onclick="window.open('https://wa.me/591XXXXXXXXX','_blank')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<h4>Temario resumido</h4>
+<ul id="modal-list"></ul>
+<button onclick="cerrarModal()">Cerrar</button>
+</div>
+</div>
+
+<script>
+const temarios={
+industrial:["Introducción","Procesos","Calidad","Caso práctico"],
+auto:["Fundamentos","Sensores","Control","Aplicación industrial"],
+datos:["Introducción","Análisis","Visualización","Proyecto final"]
+};
+
+function abrirModal(c){
+document.getElementById("modal").style.display="flex";
+const ul=document.getElementById("modal-list");
+ul.innerHTML="";
+temarios[c].forEach(t=>{
+let li=document.createElement("li");
+li.innerText=t;
+ul.appendChild(li);
+});
+}
+function cerrarModal(){document.getElementById("modal").style.display="none";}
+
+function seleccionarCurso(curso){
+document.getElementById("curso").value=curso;
+document.getElementById("inscripcion").scrollIntoView({behavior:"smooth"});
+}
+
+function enviarInscripcion(){
+const msg=encodeURIComponent(
+`Hola, quiero inscribirme:
+Nombre: ${nombre.value}
+Correo: ${correo.value}
+WhatsApp: ${whatsapp.value}
+Curso: ${curso.value}`
+);
+window.open("https://wa.me/591XXXXXXXXX?text="+msg,"_blank");
+}
+
+const obs=new IntersectionObserver(e=>{
+e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("visible");});
+},{threshold:.2});
+document.querySelectorAll(".fade-up").forEach(el=>obs.observe(el));
+</script>
 
 </body>
 </html>
